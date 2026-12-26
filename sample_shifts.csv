@@ -1,0 +1,3 @@
+id,year,label,maxMarks,mcqPerSubj,numOffered,numAttempt,numNeg,m99,diffP,diffC,diffM
+CUSTOM-MOCK-1,2026,Custom Mock 1 (Tough),300,20,5,5,1,152,0.62,0.52,0.78
+CUSTOM-MOCK-2,2026,Custom Mock 2 (Easy),300,20,5,5,1,205,0.32,0.34,0.55

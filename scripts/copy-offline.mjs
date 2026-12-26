@@ -1,0 +1,11 @@
+import { copyFileSync, mkdirSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const src = resolve('dist/index.html');
+const outDir = resolve('release');
+const dest = resolve(outDir, 'jee-quant-terminal.html');
+
+mkdirSync(outDir, { recursive: true });
+copyFileSync(src, dest);
+const sizeKb = (statSync(dest).size / 1024).toFixed(1);
+console.log(`Standalone offline file written to release/jee-quant-terminal.html (${sizeKb} KB)`);

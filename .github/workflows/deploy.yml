@@ -1,0 +1,93 @@
+name: Build, Deploy Pages & Publish Offline Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Typecheck and build single-file web app
+        run: npm run build:offline
+
+      - name: Verify single-file offline bundle
+        run: |
+          test -s release/jee-quant-terminal.html
+          echo "Offline HTML size: $(du -h release/jee-quant-terminal.html | cut -f1)"
+          ! grep -E '<script[^>]+src="https?://' release/jee-quant-terminal.html
+          ! grep -E '<link[^>]+rel="stylesheet"[^>]+href="https?://' release/jee-quant-terminal.html
+          zip -j release/jee-quant-terminal-offline.zip \
+            release/jee-quant-terminal.html \
+            README.md \
+            sample_shifts.csv \
+            LICENSE
+          ls -lh release/
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Upload offline bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jee-quant-terminal-offline
+          path: |
+            release/jee-quant-terminal.html
+            release/jee-quant-terminal-offline.zip
+
+      - name: Publish GitHub Release with standalone HTML & ZIP
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$TAG" = "main" ]; then
+            TAG="v1.0.0"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              release/jee-quant-terminal.html \
+              release/jee-quant-terminal-offline.zip \
+              --clobber
+          else
+            gh release create "$TAG" \
+              release/jee-quant-terminal.html \
+              release/jee-quant-terminal-offline.zip \
+              --title "JEE-QUANT Terminal ${TAG} (Standalone Offline Release)" \
+              --notes "Download \`jee-quant-terminal.html\` to run JEE-QUANT Terminal 100% offline on any computer, tablet, or phone — zero internet, zero installation, zero external CDN dependencies."
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

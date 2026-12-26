@@ -91,3 +91,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download offline bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jee-quant-terminal-offline
+          path: release
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Verify standalone offline HTML via file://
+        run: node scripts/verify-e2e.mjs offline release/jee-quant-terminal.html
+
+      - name: Verify live GitHub Pages deployment
+        run: |
+          curl -fsSLI https://omkarpawar6-art.github.io/jee-quant-terminal/ | head -n 10
+          node scripts/verify-e2e.mjs live https://omkarpawar6-art.github.io/jee-quant-terminal/
+

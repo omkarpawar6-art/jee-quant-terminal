@@ -1,5 +1,5 @@
 {
-  "name": "jee-quant-terminal",
+  "name": "jee-risk-and-score-simulator",
   "private": true,
   "version": "1.0.0",
   "description": "Offline-ready 2016–2026 JEE Main Paired Monte Carlo Probability, Risk & Option-Elimination Simulator",

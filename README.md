@@ -1,4 +1,4 @@
-# JEE-QUANT TERMINAL
+# JEE Risk and Score Simulator
 
 **Offline-Ready 2016–2026 JEE Main Paired Monte Carlo Probability, Risk & Option-Elimination Simulator**
 
@@ -8,10 +8,10 @@ Built with **Vite + React + TypeScript**, **Vanilla CSS**, a zero-dependency **R
 
 ## Live Web App & Offline Download
 
-- **Live Web App (GitHub Pages):** [https://omkarpawar6-art.github.io/jee-quant-terminal/](https://omkarpawar6-art.github.io/jee-quant-terminal/)
-- **Standalone Offline HTML & ZIP:** [Latest GitHub Release](https://github.com/omkarpawar6-art/jee-quant-terminal/releases/latest)
-  - Download `jee-quant-terminal.html` and double-click it in any browser on Windows, macOS, Linux, Chromebook, iPad, or phone — **zero internet and zero installation required**.
-  - Or download `jee-quant-terminal-offline.zip` containing the standalone HTML, `sample_shifts.csv`, `README.md`, and `LICENSE`.
+- **Live Web App (GitHub Pages):** [https://omkarpawar6-art.github.io/jee-risk-and-score-simulator/](https://omkarpawar6-art.github.io/jee-risk-and-score-simulator/)
+- **Standalone Offline HTML & ZIP:** [Latest GitHub Release](https://github.com/omkarpawar6-art/jee-risk-and-score-simulator/releases/latest)
+  - Download `jee-risk-and-score-simulator.html` and double-click it in any browser on Windows, macOS, Linux, Chromebook, iPad, or phone — **zero internet and zero installation required**.
+  - Or download `jee-risk-and-score-simulator-offline.zip` containing the standalone HTML, `sample_shifts.csv`, `README.md`, and `LICENSE`.
 
 ---
 
@@ -41,13 +41,13 @@ Built with **Vite + React + TypeScript**, **Vanilla CSS**, a zero-dependency **R
 ## Local Development
 
 ```bash
-git clone https://github.com/omkarpawar6-art/jee-quant-terminal.git
-cd jee-quant-terminal
+git clone https://github.com/omkarpawar6-art/jee-risk-and-score-simulator.git
+cd jee-risk-and-score-simulator
 npm install
 npm run dev
 ```
 
-Build the standalone single-file offline HTML (`release/jee-quant-terminal.html`):
+Build the standalone single-file offline HTML (`release/jee-risk-and-score-simulator.html`):
 
 ```bash
 npm run build:offline
@@ -64,13 +64,16 @@ npm run typecheck
 ## Project Structure
 
 ```text
-├── .github/workflows/deploy.yml   # Typecheck, single-file build, Pages deploy & Release publishing
+├── .github/workflows/deploy.yml   # Typecheck, single-file build, Pages deploy, Release & E2E verification
 ├── index.html                     # HTML entry with inline SVG favicon & SEO meta tags
 ├── sample_shifts.csv              # Example CSV schema for custom shift imports
+├── scripts/
+│   ├── copy-offline.mjs           # Copies dist/index.html to release/jee-risk-and-score-simulator.html
+│   └── verify-e2e.mjs             # Headless Playwright E2E check (offline file:// & live Pages)
 ├── vite.config.ts                 # Vite + React + vite-plugin-singlefile (iife inline worker)
 └── src/
     ├── App.tsx                    # Main state orchestration & worker job management
-    ├── styles/terminal.css        # Vanilla CSS dark quant terminal design system
+    ├── styles/terminal.css        # Vanilla CSS dark terminal design system
     ├── types/sim.ts               # Shared TypeScript interfaces
     ├── data/
     │   ├── shifts.ts              # 171-shift 2016–2026 archive & percentile interpolation
@@ -87,7 +90,7 @@ npm run typecheck
     │   └── csv.ts                 # CSV/JSON import parser & sample download
     └── components/
         ├── CanvasChart.tsx        # Zero-dependency Retina Canvas chart engine
-        ├── Header.tsx             # Sticky ticker header & progress strip
+        ├── Header.tsx             # Sticky header & progress strip
         ├── KpiStrip.tsx           # 5 KPI cards + CRL rank estimate
         ├── Sidebar.tsx            # Portfolio, rulebook & Strategy A/B desk
         ├── Modals.tsx             # Shift Archive Picker & CSV/JSON Uploader

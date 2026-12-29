@@ -9,8 +9,8 @@ const mode = process.argv[2] || 'offline';
 const targetArg = process.argv[3];
 const targetUrl =
   mode === 'offline'
-    ? pathToFileURL(resolve(targetArg || 'release/jee-quant-terminal.html')).href
-    : targetArg || 'https://omkarpawar6-art.github.io/jee-quant-terminal/';
+    ? pathToFileURL(resolve(targetArg || 'release/jee-risk-and-score-simulator.html')).href
+    : targetArg || 'https://omkarpawar6-art.github.io/jee-risk-and-score-simulator/';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(`ASSERTION FAILED [${mode}]: ${msg}`);
@@ -71,7 +71,7 @@ async function run() {
   );
 
   const headerText = await page.locator('header').innerText();
-  assert(headerText.includes('JEE-QUANT TERMINAL'), 'Missing header title');
+  assert(headerText.includes('JEE Risk and Score Simulator'), `Missing header title, got: ${headerText.slice(0, 120)}`);
   assert(headerText.includes('100 Shifts'), `Expected "100 Shifts", got: ${headerText.slice(0, 200)}`);
   assert(headerText.includes('(Modern 2022–26)'), 'Missing "(Modern 2022–26)" preset label');
 
@@ -102,7 +102,7 @@ async function run() {
 
   // Backtest Arena
   await page.getByRole('button', { name: 'Backtest Arena' }).click();
-  await page.waitForSelector('text=Head-to-Head Quant Verdict');
+  await page.waitForSelector('text=Head-to-Head Verdict');
   await page.waitForTimeout(200);
   assert(await canvasHasInk(page, 0), 'Arena delta canvas is blank');
   assert(await canvasHasInk(page, 1), 'Arena histogram canvas is blank');

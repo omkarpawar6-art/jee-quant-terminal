@@ -542,17 +542,17 @@ export const App: React.FC = () => {
 
       <footer className="terminal-footer">
         <div className="container flex flex-wrap items-center justify-between gap-2 font-num">
-          <span>JEE-QUANT TERMINAL · MIT License · 100% Client-Side &amp; Offline Ready</span>
+          <span>JEE Risk and Score Simulator · MIT License · 100% Client-Side &amp; Offline Ready</span>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="https://github.com/omkarpawar6-art/jee-quant-terminal"
+              href="https://github.com/omkarpawar6-art/jee-risk-and-score-simulator"
               target="_blank"
               rel="noreferrer"
             >
               GitHub Repo
             </a>
             <a
-              href="https://github.com/omkarpawar6-art/jee-quant-terminal/releases/latest"
+              href="https://github.com/omkarpawar6-art/jee-risk-and-score-simulator/releases/latest"
               target="_blank"
               rel="noreferrer"
             >

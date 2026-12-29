@@ -17,7 +17,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({ onResetSavedSettings }) => {
         </div>
         <p className="text-xs text-slate-300" style={{ margin: '0 0 10px', lineHeight: 1.55 }}>
           This simulator is a <strong>100% self-contained single-file app</strong> with zero external servers, zero CDN
-          downloads, and zero installation. Save <code>jee-quant-terminal.html</code> onto any Windows PC, Mac, Linux
+          downloads, and zero installation. Save <code>jee-risk-and-score-simulator.html</code> onto any Windows PC, Mac, Linux
           laptop, Chromebook, iPad, or phone and double-click it to open in any browser—it runs completely offline with
           a non-blocking Web Worker (and automatic main-thread fallback) and saves your Strategy A &amp; B settings
           locally on your device.
@@ -25,7 +25,7 @@ export const GuideTab: React.FC<GuideTabProps> = ({ onResetSavedSettings }) => {
         <div className="flex flex-wrap items-center gap-2">
           <a
             className="btn btn-xs btn-cyan font-num"
-            href="https://github.com/omkarpawar6-art/jee-quant-terminal/releases/latest"
+            href="https://github.com/omkarpawar6-art/jee-risk-and-score-simulator/releases/latest"
             target="_blank"
             rel="noreferrer"
           >

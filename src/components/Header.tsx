@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-base font-bold tracking-tight text-white font-num" style={{ margin: 0 }}>
-                  JEE-QUANT <span className="text-emerald">TERMINAL</span>
+                  JEE <span className="text-emerald">Risk and Score Simulator</span>
                 </h1>
                 <span className="badge-chip font-num">2016–2026 ARCHIVE</span>
                 <span className="badge-chip badge-offline font-num">100% OFFLINE READY</span>

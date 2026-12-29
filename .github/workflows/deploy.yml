@@ -35,12 +35,12 @@ jobs:
 
       - name: Verify single-file offline bundle
         run: |
-          test -s release/jee-quant-terminal.html
-          echo "Offline HTML size: $(du -h release/jee-quant-terminal.html | cut -f1)"
-          ! grep -E '<script[^>]+src="https?://' release/jee-quant-terminal.html
-          ! grep -E '<link[^>]+rel="stylesheet"[^>]+href="https?://' release/jee-quant-terminal.html
-          zip -j release/jee-quant-terminal-offline.zip \
-            release/jee-quant-terminal.html \
+          test -s release/jee-risk-and-score-simulator.html
+          echo "Offline HTML size: $(du -h release/jee-risk-and-score-simulator.html | cut -f1)"
+          ! grep -E '<script[^>]+src="https?://' release/jee-risk-and-score-simulator.html
+          ! grep -E '<link[^>]+rel="stylesheet"[^>]+href="https?://' release/jee-risk-and-score-simulator.html
+          zip -j release/jee-risk-and-score-simulator-offline.zip \
+            release/jee-risk-and-score-simulator.html \
             README.md \
             sample_shifts.csv \
             LICENSE
@@ -54,10 +54,10 @@ jobs:
       - name: Upload offline bundle artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jee-quant-terminal-offline
+          name: jee-risk-and-score-simulator-offline
           path: |
-            release/jee-quant-terminal.html
-            release/jee-quant-terminal-offline.zip
+            release/jee-risk-and-score-simulator.html
+            release/jee-risk-and-score-simulator-offline.zip
 
       - name: Publish GitHub Release with standalone HTML & ZIP
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/setup' || startsWith(github.ref, 'refs/tags/v')
@@ -70,15 +70,15 @@ jobs:
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
-              release/jee-quant-terminal.html \
-              release/jee-quant-terminal-offline.zip \
+              release/jee-risk-and-score-simulator.html \
+              release/jee-risk-and-score-simulator-offline.zip \
               --clobber
           else
             gh release create "$TAG" \
-              release/jee-quant-terminal.html \
-              release/jee-quant-terminal-offline.zip \
-              --title "JEE-QUANT Terminal ${TAG} (Standalone Offline Release)" \
-              --notes "Download \`jee-quant-terminal.html\` to run JEE-QUANT Terminal 100% offline on any computer, tablet, or phone — zero internet, zero installation, zero external CDN dependencies."
+              release/jee-risk-and-score-simulator.html \
+              release/jee-risk-and-score-simulator-offline.zip \
+              --title "JEE Risk and Score Simulator ${TAG} (Standalone Offline Release)" \
+              --notes "Download \`jee-risk-and-score-simulator.html\` to run JEE Risk and Score Simulator 100% offline on any computer, tablet, or phone — zero internet, zero installation, zero external CDN dependencies."
           fi
 
   deploy:
@@ -107,7 +107,7 @@ jobs:
       - name: Download offline bundle artifact
         uses: actions/download-artifact@v4
         with:
-          name: jee-quant-terminal-offline
+          name: jee-risk-and-score-simulator-offline
           path: release
 
       - name: Install Playwright Chromium
@@ -116,10 +116,9 @@ jobs:
           npx playwright install chromium
 
       - name: Verify standalone offline HTML via file://
-        run: node scripts/verify-e2e.mjs offline release/jee-quant-terminal.html
+        run: node scripts/verify-e2e.mjs offline release/jee-risk-and-score-simulator.html
 
       - name: Verify live GitHub Pages deployment
         run: |
-          curl -fsSLI https://omkarpawar6-art.github.io/jee-quant-terminal/ | head -n 10
-          node scripts/verify-e2e.mjs live https://omkarpawar6-art.github.io/jee-quant-terminal/
-
+          curl -fsSLI https://omkarpawar6-art.github.io/jee-risk-and-score-simulator/ | head -n 10
+          node scripts/verify-e2e.mjs live https://omkarpawar6-art.github.io/jee-risk-and-score-simulator/

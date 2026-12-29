@@ -91,7 +91,7 @@ export const ArenaTab: React.FC<ArenaTabProps> = ({ lastRun }) => {
         <div className="panel-card flex flex-col justify-between">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200" style={{ margin: '0 0 10px' }}>
-              Head-to-Head Quant Verdict
+              Head-to-Head Verdict
             </h3>
             <div className="text-xs">
               <div className="flex justify-between" style={{ padding: '6px 0', borderBottom: '1px solid rgba(30,41,59,0.6)' }}>

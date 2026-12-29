@@ -13,7 +13,7 @@ export function downloadSampleCsv(): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'jee_quant_sample_shifts.csv';
+  a.download = 'jee_risk_score_simulator_sample_shifts.csv';
   a.click();
   URL.revokeObjectURL(url);
 }

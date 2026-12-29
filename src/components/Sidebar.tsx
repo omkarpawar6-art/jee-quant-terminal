@@ -189,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <option value="chemHeavy">Chem-Heavy Strategist (80% C, Weak M, C→P→M)</option>
             <option value="egoMaths">Ego-Trapped Maths Lover (6m Bailout, M→P→C)</option>
             <option value="conservative">Conservative Zero-Guess (Solve-or-Skip Only)</option>
-            <option value="dynamicQuant">Dynamic EV-Positive Quant (Auto Red-Line)</option>
+            <option value="dynamicQuant">Dynamic EV-Positive (Auto Red-Line)</option>
           </select>
         </div>
 
